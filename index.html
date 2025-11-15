@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive CV | G.H. Raihan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Professional Slate & Neutral -->
+    <!-- Application Structure Plan: A single-page application with a fixed sidebar (top-bar on mobile) for navigation. This design, chosen over a linear document, allows non-linear exploration. Users can jump directly to 'Skills', 'Experience', etc. The 'Skills' section uses a Polar Area chart for a high-level visual summary and interactive tabs to explore specific skill categories. The 'Experience' section uses a tabbed interface to present job details one at a time, reducing cognitive load. This structure prioritizes quick assessment and deep-dives, which is ideal for a recruiter audience. -->
+    <!-- Visualization & Content Choices: 1. Profile (Summary): Goal=Inform. Method=Text Block. Interaction=None. Justification=Quick intro. 2. Skills (Categories): Goal=Compare/Organize. Viz=Polar Area Chart (Chart.js). Interaction=Hover for tooltip. Justification=Visually represents the developer's "shape" and breadth of skills across 6 key areas (Frontend, Backend, Styling, Auth, Tools, AI). 3. Skills (Details): Goal=Inform/Organize. Method=Tabbed content (HTML/JS). Interaction=Click tabs (e.g., 'Frontend', 'Backend') to show/hide skill lists. Justification=Organizes a large amount of data without overwhelming the user. 4. Experience: Goal=Inform/Organize. Method=Tabbed content (HTML/JS). Interaction=Click job title to see details. Justification=Focuses user on one role at a time. 5. Projects: Goal=Inform. Method=Cards (HTML/Tailwind). Interaction=Links. Justification=Clear, visual call to action. 6. Education: Goal=Inform. Method=Simple text layout. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        
+    </style>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 z-30 w-full h-auto bg-slate-800 text-gray-200 shadow-md md:h-full md:w-64 md:flex md:flex-col">
+        <div class="flex flex-col md:flex-col md:h-full">
+            <div class="flex items-center justify-center p-4 h-20 border-b border-slate-700">
+               <img src="./assets/2.png" alt="" class="h-12 w-12 rounded-full ml-4 mr-3">
+                <h1 class="text-xl font-bold text-white text-center">G.H. Raihan</h1>
+                
+            </div>
+            <ul class="flex flex-row justify-around md:flex-col md:justify-start md:mt-4">
+                <li><a href="#profile" class="nav-link active flex items-center justify-center md:justify-start p-4 text-sm font-medium hover:bg-slate-700 transition-colors duration-200 rounded-md m-1 md:m-2"><span>👤</span><span class="hidden md:inline ml-3">Profile</span></a></li>
+                <li><a href="#skills" class="nav-link flex items-center justify-center md:justify-start p-4 text-sm font-medium hover:bg-slate-700 transition-colors duration-200 rounded-md m-1 md:m-2"><span>🛠️</span><span class="hidden md:inline ml-3">Skills</span></a></li>
+                <li><a href="#experience" class="nav-link flex items-center justify-center md:justify-start p-4 text-sm font-medium hover:bg-slate-700 transition-colors duration-200 rounded-md m-1 md:m-2"><span>📈</span><span class="hidden md:inline ml-3">Experience</span></a></li>
+                <li><a href="#projects" class="nav-link flex items-center justify-center md:justify-start p-4 text-sm font-medium hover:bg-slate-700 transition-colors duration-200 rounded-md m-1 md:m-2"><span>📂</span><span class="hidden md:inline ml-3">Projects</span></a></li>
+                <li><a href="#education" class="nav-link flex items-center justify-center md:justify-start p-4 text-sm font-medium hover:bg-slate-700 transition-colors duration-200 rounded-md m-1 md:m-2"><span>🎓</span><span class="hidden md:inline ml-3">Education</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="pt-24 md:pt-8 md:ml-64">
+        <div class="container mx-auto p-4 md:p-8">
+
+            <!-- Section: Profile -->
+            <section id="profile" class="page-section">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Professional Profile</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Highly motivated MERN Stack Developer with hands-on experience designing and developing scalable web applications using React.js, Node.js, Express.js, and MongoDB. Proficient in JavaScript (ES6+), RESTful APIs, and front-end UI frameworks like Tailwind CSS and Bootstrap. Strong understanding of the full development lifecycle, from planning to deployment on platforms like Vercel, Netlify and Heroku. Currently expanding expertise in .NET framework and C# to strengthen backend development capabilities.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="mailto:golamhosen241@gmail.com" class="bg-indigo-600 text-white px-4 py-2 rounded-md font-medium hover:bg-indigo-700 transition-duration-200">📧 Email</a>
+                        <a href="https://github.com/GolamHosen" target="_blank" rel="noopener noreferrer" class="bg-gray-800 text-white px-4 py-2 rounded-md font-medium hover:bg-gray-900 transition-duration-200">GitHub</a>
+                        <a href="https://www.linkedin.com/in/g-h-raihan-52355637a" target="_blank" rel="noopener noreferrer" class="bg-blue-700 text-white px-4 py-2 rounded-md font-medium hover:bg-blue-800 transition-duration-200">LinkedIn</a>
+                        <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-md font-medium">📞 +8801735835313</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Skills -->
+            <section id="skills" class="page-section hidden">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Technical Skills</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        This section provides a visual overview of my technical breadth, followed by an interactive explorer. The chart represents the diversity of my toolkit across key development domains. Use the buttons below the chart to explore the specific technologies I use in each category.
+                    </p>
+                    
+                    <div class="chart-container mb-8">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Skills Explorer</h3>
+                    <div class="flex flex-wrap justify-center gap-2 mb-6">
+                        <button class="skill-tab-button active bg-indigo-600 text-white px-4 py-2 rounded-md font-medium" data-target="skill-frontend">Frontend</button>
+                        <button class="skill-tab-button bg-gray-200 text-gray-700 px-4 py-2 rounded-md font-medium" data-target="skill-backend">Backend & DB</button>
+                        <button class="skill-tab-button bg-gray-200 text-gray-700 px-4 py-2 rounded-md font-medium" data-target="skill-styling">Styling</button>
+                        <button class="skill-tab-button bg-gray-200 text-gray-700 px-4 py-2 rounded-md font-medium" data-target="skill-auth">Auth & Security</button>
+                        <button class="skill-tab-button bg-gray-200 text-gray-700 px-4 py-2 rounded-md font-medium" data-target="skill-tools">Tools & Dev</button>
+                        <button class="skill-tab-button bg-gray-200 text-gray-700 px-4 py-2 rounded-md font-medium" data-target="skill-ai">AI-Assisted</button>
+                    </div>
+
+                    <div id="skill-panes" class="bg-gray-50 p-6 rounded-lg">
+                        <div id="skill-frontend" class="skill-pane grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">JavaScript (ES6+)</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">TypeScript</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">ReactJS</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Redux/RTK</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">NextJS</span>
+                        </div>
+                        <div id="skill-backend" class="skill-pane hidden grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Node.js</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Express.js</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">MongoDB</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">MYSQL</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Restful API's</span>
+                        </div>
+                        <div id="skill-styling" class="skill-pane hidden grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Bootstrap</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Tailwind CSS</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Material UI</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Radix UI</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Chakra UI</span>
+                        </div>
+                        <div id="skill-auth" class="skill-pane hidden grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">JWT</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">OAuth</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Passport.js</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Yup</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Zod</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Joi</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">bcrypt</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Helmet</span>
+                        </div>
+                        <div id="skill-tools" class="skill-pane hidden grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Git/GitHub</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Docker</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Webpack/Vite</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">NPM</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Vercel</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Netlify</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Cursor</span>
+                        </div>
+                        <div id="skill-ai" class="skill-pane hidden grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">ChatGPT</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">GitHub Copilot</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Codeium</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Black Box</span>
+                            <span class="bg-white p-3 rounded shadow text-center text-gray-700">Tabnine</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Experience -->
+            <section id="experience" class="page-section hidden">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Professional Experience</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        My professional journey includes hands-on development, mentorship, and training. This combination has provided me with a strong understanding of both building applications and communicating complex technical concepts. Click on any role to see the specific details and my contributions.
+                    </p>
+                    <div class="md:flex md:space-x-8">
+                        <div class="md:w-1/3 flex flex-col space-y-2 mb-6 md:mb-0">
+                            <button class="tab-button active w-full text-left p-4 rounded-lg border border-indigo-600 bg-indigo-600 text-white" data-target="job-instructor">
+                                <span class="font-semibold">Web Development Instructor</span>
+                                <span class="block text-sm text-indigo-100">Knowledge IT, Dhaka</span>
+                            </button>
+                            <button class="tab-button w-full text-left p-4 rounded-lg border border-gray-300 bg-white text-gray-700" data-target="job-trainer">
+                                <span class="font-semibold">Project Trainer</span>
+                                <span class="block text-sm text-gray-500">Babylon Resources Ltd, Dhaka</span>
+                            </button>
+                            <button class="tab-button w-full text-left p-4 rounded-lg border border-gray-300 bg-white text-gray-700" data-target="job-developer">
+                                <span class="font-semibold">Frontend Developer (Part time)</span>
+                                <span class="block text-sm text-gray-500">SISLO Media Ltd, Rajshahi</span>
+                            </button>
+                        </div>
+                        <div class="md:w-2/3 bg-gray-50 p-6 rounded-lg">
+                            <div id="job-instructor" class="job-pane">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Web Development Instructor</h3>
+                                <p class="text-gray-600 mb-4">May 2025 - Nov 2025</p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                    <li>Instructed students in HTML, CSS, JavaScript, Bootstrap, React, and Node.js, ensuring strong front-end and back-end fundamentals.</li>
+                                    <li>Designed and delivered a structured curriculum covering responsive design, version control (Git/GitHub), and real-world project development.</li>
+                                    <li>Conducted hands-on coding sessions and guided students through portfolio projects.</li>
+                                    <li>Mentored students through one-on-one sessions, providing feedback on code quality and best practices, resulting in improved debugging skills.</li>
+                                </ul>
+                            </div>
+                            <div id="job-trainer" class="job-pane hidden">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Her Power and SRDL Project's Trainer</h3>
+                                <p class="text-gray-600 mb-4">May 2024 - April 2025</p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                    <li>Taught freelancing techniques, portfolio building, and client management to create self-reliant career opportunities for women in tech.</li>
+                                    <li>Trained students on digital skills including web development (HTML, CSS, JavaScript, MYSQL) and frameworks (Bootstrap and React.js) for building responsive websites.</li>
+                                    <li>Imparted practical knowledge about IT services and e-commerce platforms.</li>
+                                    <li>Part of a Bangladesh government initiative under the ICT Division to empower women through ICT training.</li>
+                                </ul>
+                            </div>
+                            <div id="job-developer" class="job-pane hidden">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Frontend Developer (Part time)</h3>
+                                <p class="text-gray-600 mb-4">Jan 2024 - May 2024</p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                    <li>Developed responsive e-commerce landing pages (JavaScript, React.js, Bootstrap and Tailwind CSS) for small businesses.</li>
+                                    <li>Fixed layout bugs and ensured cross-device responsiveness.</li>
+                                    <li>Built and maintained UI components for e-commerce websites and updated static website content.</li>
+                                    <li>Improved form validation and user interactivity using React Hook Form, Formik and Yup.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Projects -->
+            <section id="projects" class="page-section hidden">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Projects</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Here are a couple of projects I've built to showcase my skills. These projects demonstrate my ability to build user-focused applications from concept to deployment.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-gray-200 rounded-lg p-6 shadow-md hover:shadow-xl transition-shadow duration-200">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Portfolio</h3>
+                            <p class="text-gray-600 mb-4">My personal portfolio showcases a range of projects in web development, including responsive websites, full-stack applications, and UI/UX designs.</p>
+                            <a href="https://personal-portfolio-38d006.netlify.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-indigo-600 hover:text-indigo-800">View Project →</a>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-6 shadow-md hover:shadow-xl transition-shadow duration-200">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Resume Builder</h3>
+                            <p class="text-gray-600 mb-4">This resume builder offers different template options, so you can select the template that best fits your needs and style.</p>
+                            <a href="https://resume-builder-78rb.netlify.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-indigo-600 hover:text-indigo-800">View Project →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Education -->
+            <section id="education" class="page-section hidden">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Education</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        My formal education provided the foundational knowledge in computer science and engineering that supports my practical development skills.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                            <h3 class="text-xl font-semibold text-gray-900">Bachelor of Technology in CSE</h3>
+                            <p class="text-gray-700">Maharishi Markandeshwar (Deemed To Be) University</p>
+                            <p class="text-sm text-gray-500">2019 - 2023 | Ambala, Haryana, India</p>
+                        </div>
+                        <div class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+                            <h3 class="text-xl font-semibold text-gray-900">Higher Secondary Certificate (HSC)</h3>
+                            <p class="text-gray-700">Rajshahi Education Board Govt. Model School and College</p>
+                            <p class="text-sm text-gray-500">2017 - 2019 | Rajshahi, Bangladesh</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="script.js">
+       
+    </script>
+</body>
+</html>
